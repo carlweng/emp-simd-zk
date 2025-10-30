@@ -1,0 +1,21 @@
+- Dependencies and compilation 
+ - switch to the clang compiler
+ - install Intel hexl from https://github.com/intel/hexl (version 1.2.3)
+ - install Microsoft SEAL from https://github.com/microsoft/SEAL (version 4.0.0)
+    - compile with hexl (cmake option -DSEAL_USE_INTEL_HEXL=ON)
+ - Install emp-tool, emp-ot and their dependencies via the instructions from https://github.com/emp-toolkit/emp-readme#installation.
+ - cmake .
+ - make -j
+
+- Test
+The end-to-end test is bin/test_general_zk. The usage is bin/test_general_zk PARTY PORT LOG_BATCH CIRCUIT_DEPTH LOG_CIRCUIT_WIDTH NUM_THREADS.
+ - PARTY: prover(1) or verifier(2).
+ - PORT: any port (1024~65535).
+ - LOG_BATCH: log(B), where B the batch size for AntMan.
+ - CIRCUIT_DEPTH: the depth of the circuit (d). It would consist of d addition layers and d multiplication layers.
+ - LOG_CIRCUIT_WIDTH: the width of the circuit, or number of gates each layer.
+ - NUM_THREADS: number of threads.
+Example for running a SIMD circuit with B=2^10 and |C|=2^26 and 8 threads.
+ - At one terminal, run bin/test_zk_protocol 1 12345 10 1024 16 8
+ - At another terminal, run bin/test_zk_protocol 2 12345 10 1024 16 8
+If need to test in two machines (each represent prover or verifier), modify the IP address at line 83 of verifier's test/general_zk.cpp.
